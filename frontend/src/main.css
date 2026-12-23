@@ -1,0 +1,158 @@
+/* ============================================================================
+   PACEGUARD AI — MAIN DESIGN SYSTEM (assets/css/main.css)
+   Premium White Sports-Tech Theme with Slate Ink, Amber & Emerald Accents
+   ============================================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --pg-bg: #f8fafc;
+  --pg-bg-elevated: rgba(255, 255, 255, 0.92);
+  --pg-panel: rgba(255, 255, 255, 0.90);
+  --pg-panel-2: #f1f5f9;
+  --pg-panel-3: #e2e8f0;
+  --pg-glass: rgba(255, 255, 255, 0.86);
+  --pg-amber: #d97706;
+  --pg-amber-2: #b45309;
+  --pg-amber-bright: #f59e0b;
+  --pg-amber-soft: rgba(245, 158, 11, 0.12);
+  --pg-lime: #65a30d;
+  --pg-lime-soft: rgba(132, 204, 22, 0.14);
+  --pg-text: #0f172a;
+  --pg-text-soft: #1e293b;
+  --pg-muted: #475569;
+  --pg-dim: #64748b;
+  --pg-line: rgba(15, 23, 42, 0.10);
+  --pg-line-strong: rgba(15, 23, 42, 0.18);
+  --pg-good: #059669;
+  --pg-warn: #d97706;
+  --pg-danger: #e11d48;
+  --pg-radius-sm: 10px;
+  --pg-radius-md: 14px;
+  --pg-radius-lg: 18px;
+  --pg-radius-xl: 24px;
+  --pg-shadow-sm: 0 4px 16px rgba(15, 23, 42, 0.06);
+  --pg-shadow-md: 0 12px 32px rgba(15, 23, 42, 0.09);
+  --pg-shadow-lg: 0 22px 54px rgba(15, 23, 42, 0.13);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+html, body, [class*="css"] {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--pg-text);
+}
+
+.stApp {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 55%, #f1f5f9 100%);
+  color: var(--pg-text);
+}
+
+/* Visible cricket stadium/pitch background photo with frosted white veil */
+.stApp:before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.68) 0%, rgba(248, 250, 252, 0.78) 52%, rgba(241, 245, 249, 0.88) 100%),
+    var(--pg-cricket-bg);
+  background-position: center, center 42%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: 1;
+}
+
+[data-testid="stAppViewContainer"] {
+  background: transparent;
+  overflow-y: auto !important;
+}
+
+[data-testid="stAppViewContainer"] > .main {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+}
+
+.block-container {
+  max-width: 1480px;
+  padding: 1.35rem 2.2rem 3.5rem;
+  overflow-x: clip;
+}
+
+/* Crisp White Glass Top Bar */
+header[data-testid="stHeader"] {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--pg-line);
+}
+
+[data-testid="stToolbar"] {
+  right: 1rem;
+}
+
+/* Typography hierarchy */
+h1, h2, h3, h4 {
+  font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif !important;
+  color: var(--pg-text) !important;
+  letter-spacing: -0.025em;
+  overflow-wrap: break-word;
+}
+
+h1 { font-size: clamp(1.85rem, 3.2vw, 2.65rem) !important; font-weight: 700 !important; line-height: 1.12 !important; }
+h2 { font-size: clamp(1.35rem, 2.3vw, 1.85rem) !important; font-weight: 700 !important; line-height: 1.2 !important; }
+h3 { font-size: 1.16rem !important; font-weight: 700 !important; line-height: 1.3 !important; }
+h4 { font-size: 1.02rem !important; font-weight: 600 !important; line-height: 1.35 !important; }
+
+p, li, label, .stMarkdown {
+  color: var(--pg-text-soft);
+  font-size: 0.96rem;
+  line-height: 1.65;
+}
+
+small, [data-testid="stCaptionContainer"] {
+  color: var(--pg-muted) !important;
+  font-size: 0.84rem !important;
+}
+
+a {
+  color: var(--pg-amber-2) !important;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+hr {
+  border-color: var(--pg-line) !important;
+  margin: 1.4rem 0 !important;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1200px) {
+  .block-container {
+    padding: 1.2rem 1.5rem 3rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .block-container {
+    padding: 1rem 1.1rem 2.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .block-container {
+    padding: 0.75rem 0.85rem 2.2rem;
+  }
+  [data-testid="stSidebar"] {
+    min-width: 0;
+  }
+  h1 { font-size: 1.75rem !important; }
+  h2 { font-size: 1.35rem !important; }
+}

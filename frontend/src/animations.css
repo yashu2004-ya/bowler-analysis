@@ -1,0 +1,234 @@
+/* ============================================================================
+   PACEGUARD AI — ANIMATIONS & INTERACTIONS (assets/css/animations.css)
+   Smooth GPU-composited transitions with full prefers-reduced-motion support
+   ============================================================================ */
+
+@keyframes pg-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pg-landing-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pg-score-enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes pg-score-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.76) translateY(10px);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pg-score-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes pg-ring-draw {
+  from {
+    stroke-dashoffset: 283;
+  }
+  to {
+    stroke-dashoffset: var(--ring-offset, 283);
+  }
+}
+
+@keyframes pg-sheen {
+  0%, 62% {
+    transform: translateX(-120%);
+  }
+  84%, 100% {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes pg-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes pg-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 rgba(245, 158, 11, 0);
+  }
+  50% {
+    box-shadow: 0 0 24px rgba(245, 158, 11, 0.10);
+  }
+}
+
+@keyframes pg-reference-zoom {
+  from {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.10) translate3d(-1.0%, 0.5%, 0);
+  }
+}
+
+@keyframes pg-pulse-dot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+}
+
+/* Applied Animation Classes */
+.pg-hero-section {
+  animation: pg-rise 0.55s ease both;
+}
+
+.pg-home-hero-banner {
+  animation: pg-landing-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.pg-landing-shell {
+  animation: pg-landing-in 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.pg-landing-shell:before {
+  content: '';
+  position: absolute;
+  inset: -2%;
+  z-index: -1;
+  background-image: var(--pg-hero-image);
+  background-size: cover;
+  background-position: center 54%;
+  transform: scale(1.02);
+  animation: pg-reference-zoom 18s ease-in-out infinite alternate;
+}
+
+.pg-landing-shell:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 10%, rgba(255, 255, 255, 0.12) 46%, rgba(245, 158, 11, 0.11) 52%, transparent 72%);
+  transform: translateX(-120%);
+  animation: pg-sheen 8s ease-in-out infinite;
+}
+
+.pg-score-reveal {
+  animation: pg-score-enter 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.pg-score-reveal:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.10) 48%, transparent 68%);
+  transform: translateX(-120%);
+  animation: pg-sheen 5s ease-in-out 1;
+}
+
+.pg-score-number {
+  animation: pg-score-pop 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.pg-score-fill {
+  animation: pg-score-fill 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s both;
+}
+
+.pg-ring-progress {
+  animation: pg-ring-draw 1.15s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s both;
+}
+
+.pg-hud-container {
+  animation: pg-glow 5s ease-in-out infinite;
+}
+
+.pg-reveal-section {
+  animation: pg-rise 0.55s ease both;
+}
+
+.pg-pulse-dot {
+  display: inline-block;
+  animation: pg-pulse-dot 1.8s ease-in-out infinite;
+}
+
+@keyframes pg-scroll-reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Staggered Metric & Card Entrances */
+.pg-stagger-1 { animation: pg-rise 0.50s ease 0.05s both; }
+.pg-stagger-2 { animation: pg-rise 0.50s ease 0.12s both; }
+.pg-stagger-3 { animation: pg-rise 0.50s ease 0.19s both; }
+.pg-stagger-4 { animation: pg-rise 0.50s ease 0.26s both; }
+.pg-stagger-5 { animation: pg-rise 0.50s ease 0.33s both; }
+
+/* Scroll-triggered reveal controlled by IntersectionObserver */
+.pg-scroll-hidden {
+  opacity: 0 !important;
+  transform: translateY(32px) scale(0.985) !important;
+  transition: opacity 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) !important;
+  will-change: opacity, transform;
+}
+
+.pg-scroll-visible {
+  opacity: 1 !important;
+  transform: translateY(0) scale(1) !important;
+  transition: opacity 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) !important;
+}
+
+/* Respect accessibility preference */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

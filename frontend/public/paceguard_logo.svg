@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" fill="none">
+  <defs>
+    <!-- Dark Sports-Tech Shield / Crest Background Gradient -->
+    <radialGradient id="bowlerShieldBg" cx="45%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#222D2D"/>
+      <stop offset="60%" stop-color="#1B2425"/>
+      <stop offset="100%" stop-color="#111719"/>
+    </radialGradient>
+
+    <!-- Lime Green Velocity & Biomechanical Kinetic Gradient -->
+    <linearGradient id="bowlerSpeedGradient" x1="10%" y1="90%" x2="90%" y2="10%">
+      <stop offset="0%" stop-color="#84CC16"/>
+      <stop offset="65%" stop-color="#A3E635"/>
+      <stop offset="100%" stop-color="#D9F99D"/>
+    </linearGradient>
+
+    <!-- Subtle Outer Glow -->
+    <filter id="bowlerGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Modern Hex-Shield Crest Base -->
+  <polygon points="50,4 88,18 88,68 50,96 12,68 12,18" 
+           fill="url(#bowlerShieldBg)" stroke="rgba(131, 145, 138, 0.28)" stroke-width="2.5"/>
+  <polygon points="50,9 83,21 83,65 50,90 17,65 17,21" 
+           fill="none" stroke="rgba(163, 230, 53, 0.2)" stroke-width="1.2"/>
+
+  <!-- High-Speed Delivery Stride Motion Arcs / Approach Velocity Lines -->
+  <path d="M 16 52 C 24 38, 42 22, 78 12" stroke="#A3E635" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 3.5" opacity="0.6"/>
+  <path d="M 14 62 C 26 48, 48 30, 84 18" stroke="#38BDF8" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 4" opacity="0.45"/>
+
+  <!-- Fast Bowler Silhouette in Dynamic Full Delivery Stride Action -->
+  <!-- Bowler's Head & Face in determined forward delivery posture -->
+  <circle cx="56" cy="22" r="6" fill="#F4F7F4"/>
+
+  <!-- Bowler Torso & Spine (Aggressive forward trunk flexion at ball release) -->
+  <path d="M 54 27 L 46 45 L 42 58" stroke="#F4F7F4" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Overhead Bowling Arm: High windmill extension (Release phase) -->
+  <path d="M 52 28 L 68 18 L 78 11" stroke="url(#bowlerSpeedGradient)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#bowlerGlow)"/>
+  
+  <!-- Cricket Ball released at peak reach -->
+  <circle cx="82" cy="9" r="4.2" fill="#A3E635"/>
+  <circle cx="82" cy="9" r="1.8" fill="#FFFFFF"/>
+
+  <!-- Non-Bowling Front Arm: Pulling down into chest for torque counter-balance -->
+  <path d="M 50 31 L 38 36 L 42 46" stroke="#AAB6B0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Braced Front Leg: Straight front knee bracing absorbing ground impact (FFC) -->
+  <path d="M 42 58 L 54 74 L 62 88" stroke="#F4F7F4" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Front foot plant on crease -->
+  <path d="M 62 88 L 71 89" stroke="#A3E635" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Trailing Back Leg: Driving through in air (Hip extension) -->
+  <path d="M 42 58 L 29 65 L 18 69" stroke="#83918A" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Back foot flick -->
+  <path d="M 18 69 L 14 74" stroke="#83918A" stroke-width="2.6" stroke-linecap="round"/>
+
+  <!-- Biomechanical Coordinate Tracking Nodes (Joint Keypoints Overlay) -->
+  <circle cx="78" cy="11" r="2.2" fill="#111719" stroke="#A3E635" stroke-width="1.8"/> <!-- Wrist -->
+  <circle cx="68" cy="18" r="2.2" fill="#111719" stroke="#38BDF8" stroke-width="1.6"/> <!-- Elbow -->
+  <circle cx="52" cy="28" r="2.4" fill="#111719" stroke="#A3E635" stroke-width="1.8"/> <!-- Shoulder -->
+  <circle cx="42" cy="58" r="2.5" fill="#111719" stroke="#A3E635" stroke-width="2"/>   <!-- Mid-Hip -->
+  <circle cx="54" cy="74" r="2.5" fill="#111719" stroke="#A3E635" stroke-width="2"/>   <!-- Front Knee (Braced) -->
+  <circle cx="62" cy="88" r="2.2" fill="#111719" stroke="#38BDF8" stroke-width="1.6"/> <!-- Front Ankle -->
+
+  <!-- Angular arc measurement visualizing Front Knee Angle -->
+  <path d="M 50 69 A 7 7 0 0 1 57 77" fill="none" stroke="#A3E635" stroke-width="1.5" stroke-dasharray="1 1"/>
+</svg>
